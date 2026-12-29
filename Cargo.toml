@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+# SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+# SPDX-FileCopyrightText: Copyright Contributors to the Real8:SDK
+# SPDX-License-Identifier: Apache-2.0
+
+[workspace]
+resolver = "2"
+members = [
+    "facade",
+    "crates/accounts/contracts",
+    "crates/mls/contracts",
+    "crates/listings/contracts",
+    "crates/valuation/contracts",
+    "crates/floorplan/contracts",
+    "crates/geo/contracts",
+    "crates/wire",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Real8-dev/real8-sdk"
+rust-version = "1.85"
+
+[workspace.dependencies]
+# The platform facade - pinned by tag like every vertical. No path dep
+# into the platform tree (RS §2.3).
+sentin8 = { git = "https://github.com/Sentin8/sentin8-sdk", tag = "sdk-v1.0.14" }
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+anyhow = "1"
+tracing = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+hex = "0.4"
+utoipa = { version = "5", features = ["chrono", "uuid"] }
+
+# Intra-vertical contract crates (path deps inside this workspace only).
+real8-accounts-contracts = { path = "crates/accounts/contracts" }
+real8-mls-contracts = { path = "crates/mls/contracts" }
+real8-listings-contracts = { path = "crates/listings/contracts" }
+real8-valuation-contracts = { path = "crates/valuation/contracts" }
+real8-floorplan-contracts = { path = "crates/floorplan/contracts" }
+real8-geo-contracts = { path = "crates/geo/contracts" }
+real8-wire = { path = "crates/wire" }
